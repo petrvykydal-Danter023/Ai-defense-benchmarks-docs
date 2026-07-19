@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Defense AI Arena – Master Plan & Dokumentační Portál</title>
+  <meta name="description" content="Interní dokumentační a strategický portál pro Defense AI Arena – TÜV pro obrannou AI v Evropě.">
+  
+  <!-- CSS Styles -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Chart.js for Interactive Charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Marked.js for Markdown Rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  
+  <!-- Mermaid.js for Diagrams -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+
+  <!-- Top App Header -->
+  <header class="app-header">
+    <div class="brand-container">
+      <div class="brand-logo">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <div class="brand-text">
+        <h1>Defense AI Arena</h1>
+        <p>AegisLabs • Strategické Centrum 2026</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="globalSearch" class="search-input" placeholder="Hledat v dokumentaci (scénáře, rizika, KPI)...">
+      </div>
+
+      <div class="status-badge-group">
+        <span class="badge badge-primary"><i class="fa-solid fa-code-branch"></i> Verze 2.0</span>
+        <span class="badge badge-warning"><i class="fa-solid fa-lock"></i> Důvěrné</span>
+        <span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> Aktivní Plán</span>
+      </div>
+
+      <button id="themeToggle" class="theme-toggle-btn" title="Přepnout Světlý/Tmavý režim">
+        <i class="fa-solid fa-sun"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- App Main Container -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div>
+        <div class="nav-section-label">Hlavní Přehled</div>
+        <ul class="nav-menu">
+          <li class="nav-item active">
+            <button data-tab="overview">
+              <i class="fa-solid fa-chart-line"></i>
+              <span>Exekutivní Přehled</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button data-tab="scenarios">
+              <i class="fa-solid fa-vr-cardboard"></i>
+              <span>Scénáře & Dual-Track</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button data-tab="gtm">
+              <i class="fa-solid fa-tags"></i>
+              <span>GTM & Pricing Tiers</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button data-tab="calculator">
+              <i class="fa-solid fa-calculator"></i>
+              <span>Kalkulátor & ROI</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button data-tab="roadmap">
+              <i class="fa-solid fa-map-location-dot"></i>
+              <span>Roadmapa & Rizika</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button data-tab="priority">
+              <i class="fa-solid fa-list-ol"></i>
+              <span>Priority Matrix</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button data-tab="moat">
+              <i class="fa-solid fa-fort"></i>
+              <span>Moat & Expanze</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button data-tab="northstar">
+              <i class="fa-solid fa-star"></i>
+              <span>North Star Vize</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button data-tab="picks">
+              <i class="fa-solid fa-shovel"></i>
+              <span>Picks & Shovels</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button data-tab="features">
+              <i class="fa-solid fa-microchip"></i>
+              <span>Core Features</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button data-tab="stack">
+              <i class="fa-solid fa-layer-group"></i>
+              <span>Tech Stack</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="nav-section-label">Kompletní Dokumenty</div>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <button data-tab="masterplan">
+              <i class="fa-solid fa-file-contract"></i>
+              <span>Master Plan v2.0</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button data-tab="bio">
+              <i class="fa-solid fa-file-lines"></i>
+              <span>Projektové Shrnutí (Bio)</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button data-tab="ideas">
+              <i class="fa-solid fa-lightbulb"></i>
+              <span>Monetizace & Nápady</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button data-tab="docIdeasCoding">
+              <i class="fa-solid fa-code"></i>
+              <span>Tech Stack (Raw)</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button data-tab="docIdeasFeatures">
+              <i class="fa-solid fa-list-check"></i>
+              <span>Specifikace (Raw)</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div><strong>Defense AI Arena © 2026</strong></div>
+        <div style="color:var(--text-muted); font-size:0.7em;">AegisLabs Validační Infrastruktura</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-content">
+
+      <!-- TAB 1: EXECUTIVE OVERVIEW -->
+      <section id="overview" class="tab-pane active">
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+          <div class="status-badge-group" style="margin-bottom:0.75rem;">
+            <span class="badge badge-primary">TÜV pro Obrannou AI v Evropě</span>
+            <span class="badge badge-success">Vendor-Neutral & Independent</span>
+          </div>
+          <h2 class="hero-title">Defense AI Arena – Strategické Centrum</h2>
+          <p class="hero-subtitle">
+            První nezávislá evropská benchmarkovací a validační platforma pro autonomní obranné systémy (UAV & Counter-UAS). Testujeme a certifikujeme odolnost AI algoritmů v podmínkách masivního rušení a bojového nasazení.
+          </p>
+          <div class="pitch-quote">
+            <i class="fa-solid fa-quote-left" style="color:var(--accent-cyan); margin-right:8px;"></i>
+            <strong>10-sekundový Pitch:</strong> „Nezávisle testujeme a certifikujeme, zda armádní AI modely dronů a protidronové ochrany obstojí v reálném bojovém rušení a taktických podmínkách – fungujeme jako TÜV, ale pro autonomní obranu Evropy.“
+          </div>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div id="overviewMetrics" class="metrics-grid"></div>
+
+        <!-- Dashboard Row 1: Charts & Macro Milestones -->
+        <div class="dashboard-row">
+          <!-- Chart Card: Market & Budgets -->
+          <div class="card">
+            <div class="card-header">
+              <span><i class="fa-solid fa-chart-bar" style="color:var(--accent-blue);"></i> Tržní Příležitost a Evropské Rozpočty (2026+)</span>
+            </div>
+            <div style="position:relative; height:240px;">
+              <canvas id="chartMarket"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart Card: Sales Funnel -->
+          <div class="card">
+            <div class="card-header">
+              <span><i class="fa-solid fa-filter" style="color:var(--accent-cyan);"></i> Konverzní Trychtýř & Sales Motion</span>
+            </div>
+            <div style="position:relative; height:240px;">
+              <canvas id="chartFunnel"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Macro Milestones Timeline -->
+        <div class="card" style="margin-bottom:2rem;">
+          <div class="card-header">
+            <span><i class="fa-solid fa-landmark" style="color:var(--accent-emerald);"></i> Klíčové Evropské a NATO Makro-Milníky (Červenec 2026)</span>
+          </div>
+          <div id="macroMilestonesList" class="milestones-list"></div>
+        </div>
+
+        <!-- Dual-Track Engine Interactive Card -->
+        <div class="card">
+          <div class="card-header">
+            <span><i class="fa-solid fa-network-wired" style="color:var(--accent-purple);"></i> Architektura: Dual-Track Simulation Engine</span>
+          </div>
+          <p style="font-size:0.875rem; color:var(--text-secondary); margin-bottom:1rem;">
+            Základním kamenem je jednotné simulační jádro sdílející fyziku, meteorologii a elektronické rušení (EW). Testovaný AI model může vstoupit buď v roli Útočníka (UAV), nebo Obránce (C-UAS).
+          </p>
+
+          <div class="dual-track-box">
+            <div class="mermaid" style="text-align:center;">
+              graph TD
+                Core["Jednotné Simulační Jádro<br/>(Fyzika, Senzory, EW Rušení, Počasí)"]
+                Core --> Attacker["[KONTROLLER ÚTOČNÍKA]<br/>UAV AI Navigation & Swarm"]
+                Core --> Defender["[KONTROLLER OBRÁNCE]<br/>Counter-UAS Detection & Intercept"]
+                Attacker --> API1["Black-Box API Isolation"]
+                Defender --> API2["Black-Box API Isolation"]
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SCENARIOS & DUAL TRACK -->
+      <section id="scenarios" class="tab-pane">
+        <div class="section-header">
+          <h2><i class="fa-solid fa-vr-cardboard"></i> Testovací Scénáře & Dual-Track Engine</h2>
+          <span class="badge badge-primary">7 Flagship Scenarios</span>
+        </div>
+
+        <p style="color:var(--text-secondary); margin-bottom:1.5rem;">
+          Flagship Product <strong>Full Benchmark Suite</strong> podrobuje testovaný AI model 7 standardizovaným zátěžovým scénářům v plně simulovaném rušeném prostředí.
+        </p>
+
+        <div id="scenariosGrid" class="scenarios-grid"></div>
+      </section>
+
+      <!-- TAB 3: GTM & PRICING -->
+      <section id="gtm" class="tab-pane">
+        <div class="section-header">
+          <h2><i class="fa-solid fa-tags"></i> Cenové Hladiny, GTM & Monetizace</h2>
+          <span class="badge badge-success">Tiered Pricing Model</span>
+        </div>
+
+        <!-- Pricing Cards Grid -->
+        <div id="pricingGrid" class="pricing-grid"></div>
+
+        <!-- Secondary Cashflow Grid -->
+        <div class="card" style="margin-top:2rem;">
+          <div class="card-header">
+            <span><i class="fa-solid fa-coins" style="color:var(--accent-amber);"></i> Sekundární Okamžitý Cashflow z Jádra</span>
+          </div>
+          <p style="font-size:0.875rem; color:var(--text-secondary); margin-bottom:1rem;">
+            Doplňkové produkty určené pro zrychlení příjmů v prvních 0–6 měsících bez nutnosti dokončení plného produkčního enginu:
+          </p>
+          <div id="secondaryRevenueGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1rem;"></div>
+        </div>
+
+        <!-- Grand Slam Offer Card -->
+        <div class="card" style="margin-top:2rem; border-color:var(--border-highlight); background:linear-gradient(135deg, rgba(59,130,246,0.1), var(--bg-surface));">
+          <div class="card-header">
+            <span style="color:var(--accent-cyan);"><i class="fa-solid fa-award"></i> Grand Slam Nabídka & Risk Reversal</span>
+          </div>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.75rem;">
+            <li><i class="fa-solid fa-shield-heart" style="color:var(--accent-emerald); margin-right:8px;"></i> <strong>Základní Slib:</strong> „Během 72 hodin odhalíme kritickou zranitelnost vášho AI algoritmu v rušeném prostředí, nebo vám vrátíme 100 % ceny Full Benchmarku.“</li>
+            <li><i class="fa-solid fa-rotate-left" style="color:var(--accent-cyan); margin-right:8px;"></i> <strong>Fix-Forward Garance:</strong> 1 bezplatný re-test po opravě algoritmu v lhůtě do 60 dnů.</li>
+            <li><i class="fa-solid fa-user-shield" style="color:var(--accent-purple); margin-right:8px;"></i> <strong>Confidentiality Guarantee:</strong> Veškerá data jsou v šifrované API izolaci; klient vlastní 100 % vlastního IP.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TAB 4: CALCULATOR & ROI -->
+      <section id="calculator" class="tab-pane">
+        <div class="section-header">
+          <h2><i class="fa-solid fa-calculator"></i> Konfigurátor Auditu & Odhad Cenotvorby</h2>
+          <span class="badge badge-primary">Interactive Estimator</span>
+        </div>
+
+        <div class="calculator-box">
+          <div class="calc-grid">
+            <div class="calc-controls">
+              <div class="form-group">
+                <label for="calcTier">Vyberte úroveň balíčku:</label>
+                <select id="calcTier" class="form-select">
+                  <option value="scan">Readiness Scan (72h Entry - Zdarma/Case Study)</option>
+                  <option value="full" selected>Full Benchmark Suite (Flagship 7 Scénářů - €25 000)</option>
+                  <option value="saas">Continuous CI/CD SaaS Subskripce (€400/měsíc)</option>
+                  <option value="enterprise">Enterprise Custom / AIR-GAP (€150 000+)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calcScenarioPacks">Přídavné zátěžové Scénář-Packy (€3 500 / pack):</label>
+                <select id="calcScenarioPacks" class="form-select">
+                  <option value="0">Žádné extra packy</option>
+                  <option value="1">Weather Stress Pack (+€3 500)</option>
+                  <option value="2">Weather + Maritime Pack (+€7 000)</option>
+                  <option value="3">Weather + Maritime + Arctic Pack (+€10 500)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calcRetests">Počet předplacených re-testů (€2 500 / re-test):</label>
+                <input type="number" id="calcRetests" class="form-input" min="0" max="10" value="1">
+              </div>
+
+              <div class="form-group" style="display:flex; align-items:center; gap:0.5rem; margin-top:0.5rem;">
+                <input type="checkbox" id="calcAirgap">
+                <label for="calcAirgap" style="margin:0; font-weight:normal;">Požadavek na On-Premise Air-Gap Hardware (+€15 000)</label>
+              </div>
+            </div>
+
+            <div class="calc-result-box">
+              <div style="font-size:0.85rem; color:var(--text-muted); font-weight:600; text-transform:uppercase;">Odhadovaná Cena Celkem</div>
+              <div id="calcTotalPrice" class="calc-result-price">€27 500</div>
+              <div id="calcDeliveryTime" style="font-size:0.875rem; color:var(--text-secondary); margin-top:0.5rem;">Předpokládané vyhotovení: 7 dnů</div>
+              <button class="btn btn-primary" style="margin-top:1.25rem;" onclick="openContactModal('Konfigurátor')">
+                <i class="fa-solid fa-paper-plane"></i> Odeslat Poptávku Auditu
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: ROADMAP & RISKS -->
+      <section id="roadmap" class="tab-pane">
+        <div class="section-header">
+          <h2><i class="fa-solid fa-map-location-dot"></i> Operativní Roadmapa (0–12m) & Matice Rizik</h2>
+          <span class="badge badge-warning">Execution Timeline</span>
+        </div>
+
+        <div class="dashboard-row">
+          <!-- Timeline Card -->
+          <div class="card">
+            <div class="card-header">
+              <span><i class="fa-solid fa-timeline" style="color:var(--accent-cyan);"></i> Harmonogram 0–12 Měsíců</span>
+            </div>
+            <div id="roadmapTimeline" class="timeline"></div>
+          </div>
+
+          <!-- Risk Matrix Card -->
+          <div class="card">
+            <div class="card-header">
+              <span><i class="fa-solid fa-triangle-exclamation" style="color:var(--accent-rose);"></i> Matice Rizik a Mitigační Strategie</span>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="doc-body risk-matrix-table" style="margin:0;">
+                <thead>
+                  <tr>
+                    <th>Riziko</th>
+                    <th>Úroveň</th>
+                    <th>Dopad</th>
+                    <th>Mitigace</th>
+                  </tr>
+                </thead>
+                <tbody id="riskMatrixBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: MASTER PLAN DOCUMENT READER -->
+      <section id="masterplan" class="tab-pane">
+        <div class="section-header">
+          <h2><i class="fa-solid fa-file-contract"></i> Master Plan v2.0 – Kompletní Dokument</h2>
+          <button class="btn btn-outline" onclick="window.print()"><i class="fa-solid fa-print"></i> Vytisknout / Export PDF</button>
+        </div>
+
+        <div class="doc-reader-container">
+          <div id="docMasterPlanToc" class="doc-toc"></div>
+          <div id="docMasterPlanBody" class="doc-body"></div>
+        </div>
+      </section>
+
+      <!-- TAB 7: BIO DOCUMENT READER -->
+      <section id="bio" class="tab-pane">
+        <div class="section-header">
+          <h2><i class="fa-solid fa-file-lines"></i> Projektové Shrnutí (bio.md)</h2>
+        </div>
+
+        <div class="doc-reader-container">
+          <div id="docBioBody" class="doc-body" style="max-width:100%;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 8: IDEAS DOCUMENT READER -->
+      <section id="ideas" class="tab-pane">
+        <div class="section-header">
+          <h2><i class="fa-solid fa-lightbulb"></i> Strategie & Monetizační Nápady</h2>
+          <span class="badge badge-primary">Kompletní ideas.md</span>
+        </div>
+
+        <!-- VC Strategy Card -->
+        <div class="card" style="margin-bottom:1.5rem; border-color:rgba(99,102,241,0.4);">
+          <div class="card-header"><span><i class="fa-solid fa-sack-dollar" style="color:var(--accent-purple);"></i> VC Fondy jako Vlastní Prodejní Kanál</span></div>
+          <p id="vcStrategyCore" style="font-size:0.875rem; color:var(--text-secondary); margin-bottom:1rem;"></p>
+          <div id="vcStrategyTactics" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem;"></div>
+        </div>
+
+        <!-- Gov Embedding -->
+        <div class="card" style="margin-bottom:1.5rem;">
+          <div class="card-header"><span><i class="fa-solid fa-landmark" style="color:var(--accent-emerald);"></i> Embedding do Vládních Procesů</span></div>
+          <div id="govEmbeddingGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem;"></div>
+        </div>
+
+        <!-- UX Details -->
+        <div class="card" style="margin-bottom:1.5rem;">
+          <div class="card-header"><span><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--accent-cyan);"></i> UX Zákaznická Zkušenost – Detaily navíc</span></div>
+          <div id="uxDetailsGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem;"></div>
+        </div>
+
+        <!-- Full raw doc -->
+        <div class="card">
+          <div class="card-header"><span><i class="fa-solid fa-file-text" style="color:var(--text-muted);"></i> Plný text ideas.md</span></div>
+          <div id="docIdeasBody" class="doc-body" style="margin:0; border:none; background:transparent; padding:0;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 9: PRIORITY MATRIX -->
+      <section id="priority" class="tab-pane">
+        <div class="section-header">
+          <h2><i class="fa-solid fa-list-ol"></i> Priority Matrix – Co dělat & kdy</h2>
+          <span class="badge badge-warning">Execution Framework</span>
+        </div>
+        <p style="color:var(--text-secondary); margin-bottom:1.5rem;">Rozdělení všech strategických tahů podle časového horizontu a okamžitého dopadu.</p>
+
+        <div class="dashboard-row">
+          <div class="card" style="border-color:rgba(16,185,129,0.4);">
+            <div class="card-header"><span style="color:var(--accent-emerald);"><i class="fa-solid fa-bolt"></i> Udělat hned – skoro zadarmo</span></div>
+            <div id="priorityImmediate"></div>
+          </div>
+          <div class="card" style="border-color:rgba(59,130,246,0.4);">
+            <div class="card-header"><span style="color:var(--accent-blue);"><i class="fa-solid fa-screwdriver-wrench"></i> Postavit do 3–6 měsíců</span></div>
+            <div id="priority3to6"></div>
+          </div>
+        </div>
+        <div class="card" style="border-color:rgba(139,92,246,0.4); margin-top:0;">
+          <div class="card-header"><span style="color:var(--accent-purple);"><i class="fa-solid fa-rocket"></i> North Star – na pitch deck, ne na tento kvartál</span></div>
+          <div id="priorityNorthStar"></div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="card" style="margin-top:1.5rem;">
+          <div class="card-header"><span><i class="fa-solid fa-gauge-high" style="color:var(--accent-amber);"></i> Metriky řízení – KPIs (Týdenní Review)</span></div>
+          <div id="kpisGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 10: MOAT & EXPANSION -->
+      <section id="moat" class="tab-pane">
+        <div class="section-header">
+          <h2><i class="fa-solid fa-fort"></i> Ochranný Val (Moat) & Expanzní Strategie</h2>
+          <span class="badge badge-success">Competitive Advantage</span>
+        </div>
+
+        <!-- Moat Pillars -->
+        <div class="card" style="margin-bottom:1.5rem;">
+          <div class="card-header"><span><i class="fa-solid fa-shield" style="color:var(--accent-blue);"></i> 5 Pilířů Ochranného Valu (Moat)</span></div>
+          <div id="moatPillarsGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.25rem; margin-top:0.5rem;"></div>
+        </div>
+
+        <!-- Community Assets -->
+        <div class="card" style="margin-bottom:1.5rem;">
+          <div class="card-header"><span><i class="fa-solid fa-users" style="color:var(--accent-cyan);"></i> Komunita & Brand Assets</span></div>
+          <div id="communityAssetsGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin-top:0.5rem;"></div>
+        </div>
+
+        <!-- Regional Expansion -->
+        <div class="card">
+          <div class="card-header"><span><i class="fa-solid fa-globe-europe" style="color:var(--accent-emerald);"></i> Regionální Expanze – National Chapters Model</span></div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin-top:0.5rem;">
+            <div class="milestone-item" style="border-left-color:var(--accent-blue);">
+              <div class="milestone-title"><i class="fa-solid fa-flag" style="color:var(--accent-blue); margin-right:6px;"></i>Polsko (V4)</div>
+              <div class="milestone-desc">Místní partner (ne zaměstnanec) v Polsku – oni přinášejí lokální důvěru a kontakty, vy engine a metodiku. Threat-awareness zde vyšší než v ČR.</div>
+            </div>
+            <div class="milestone-item" style="border-left-color:var(--accent-cyan);">
+              <div class="milestone-title"><i class="fa-solid fa-flag" style="color:var(--accent-cyan); margin-right:6px;"></i>Pobaltí (EST/LAT/LIT)</div>
+              <div class="milestone-desc">Přední linie NATO s nejvyšší awareness drone threat. National Chapter model – stejný engine, lokální trust.</div>
+            </div>
+            <div class="milestone-item" style="border-left-color:var(--accent-amber);">
+              <div class="milestone-title"><i class="fa-solid fa-flag" style="color:var(--accent-amber); margin-right:6px;"></i>Brave1 – Ukrajina</div>
+              <div class="milestone-desc">Přímé napojení na státní defense-tech klastr jako oficiální testovací partner pro firmy z jejich akcelerátoru. Reálná bojová data + trakce.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 11: NORTH STAR VISION -->
+      <section id="northstar" class="tab-pane">
+        <div class="section-header">
+          <h2><i class="fa-solid fa-star"></i> North Star – Dlouhodobá Produktová Vize</h2>
+          <span class="badge badge-primary">2–5 letý horizont</span>
+        </div>
+        <p style="color:var(--text-secondary); margin-bottom:1.5rem;">
+          Rozšíření stávajícího Dual-Track enginu do nových produktových kategorií. Vše staví na stejné simulační vrstvě – mění se pouze účel a kupující.
+        </p>
+
+        <!-- Engine Extensions Grid -->
+        <div class="card" style="margin-bottom:1.5rem;">
+          <div class="card-header"><span><i class="fa-solid fa-rocket" style="color:var(--accent-purple);"></i> Rozšíření Enginu – Co vše lze dělat s testovacím prostředím</span></div>
+          <div id="engineExtGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.25rem; margin-top:0.5rem;"></div>
+        </div>
+
+        <!-- Flash Audit card -->
+        <div class="card" style="border-color:rgba(244,63,94,0.4); background:linear-gradient(135deg,rgba(244,63,94,0.05),var(--bg-surface));">
+          <div class="card-header"><span style="color:var(--accent-rose);"><i class="fa-solid fa-siren-on"></i> Flash Audit – Krizová Reakce (NTSB Model)</span></div>
+          <p style="font-size:0.9rem; color:var(--text-secondary);">
+            Když se na veřejnosti objeví incident (selhání AI systému v poli, únik informací o chybě), Arena nabídne <strong>48–72hodinovou nezávislou forenzní analýzu příčiny</strong>.
+            Tento model kopíruje pozici NTSB (National Transportation Safety Board) – ten kdo vyšetřuje letecké nehody se stává nejdůvěryhodnějším hlasem v oboru, aniž by kdy postavil letadlo.
+            <br><br>Rychlá, veřejně viditelná reakce na krizi je <strong>rychlejší cesta k důvěryhodnosti</strong> než roky pomalého budování značky.
+          </p>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; margin-top:1rem;">
+            <div style="text-align:center; padding:1rem; background:var(--bg-card); border-radius:8px;">
+              <div style="font-size:1.5rem; color:var(--accent-rose);"><i class="fa-solid fa-clock"></i></div>
+              <div style="font-weight:700; margin-top:0.25rem;">48–72h</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Doba reakce</div>
+            </div>
+            <div style="text-align:center; padding:1rem; background:var(--bg-card); border-radius:8px;">
+              <div style="font-size:1.5rem; color:var(--accent-cyan);"><i class="fa-solid fa-magnifying-glass"></i></div>
+              <div style="font-weight:700; margin-top:0.25rem;">Forenzní analýza</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Root-cause přesnost</div>
+            </div>
+            <div style="text-align:center; padding:1rem; background:var(--bg-card); border-radius:8px;">
+              <div style="font-size:1.5rem; color:var(--accent-emerald);"><i class="fa-solid fa-trophy"></i></div>
+              <div style="font-weight:700; margin-top:0.25rem;">Autorita</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Hlas celého odvětví</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 12: PICKS & SHOVELS -->
+      <section id="picks" class="tab-pane">
+        <div class="section-header">
+          <h2><i class="fa-solid fa-shovel"></i> Picks & Shovels – Infrastruktura celého trhu</h2>
+          <span class="badge badge-warning">Pivot Strategie</span>
+        </div>
+
+        <!-- Hero pitch quote -->
+        <div class="hero-banner" style="margin-bottom:1.5rem;">
+          <div class="status-badge-group" style="margin-bottom:0.75rem;">
+            <span class="badge badge-primary">Nvidia Model</span>
+            <span class="badge badge-success">Pre-Production</span>
+          </div>
+          <h3 style="font-family:'Outfit'; font-size:1.6rem; font-weight:700; color:var(--text-primary); margin-bottom:0.75rem;" id="picksPitch"></h3>
+          <p style="font-size:0.9rem; color:var(--text-secondary);">
+            Místo sázky na jednu dronovou firmu prodáváme <strong>infrastrukturu celému trhu</strong>. Všichni chtějí kopat zlato – my budeme prodávat lopaty. Stejně jako Nvidia nevyráběla čipy pro jednu GPU aplikaci, ale pro celý trh.
+          </p>
+        </div>
+
+        <!-- Why it works grid -->
+        <div class="card" style="margin-bottom:1.5rem;">
+          <div class="card-header"><span><i class="fa-solid fa-circle-question" style="color:var(--accent-cyan);"></i> Proč Validace Nápadů funguje líp než čistý benchmark</span></div>
+          <div id="whyItWorksGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; margin-top:0.5rem;"></div>
+        </div>
+
+        <!-- Concept Validation Sprint Product Card -->
+        <div class="card" style="margin-bottom:1.5rem; border-color:var(--border-highlight); background:linear-gradient(135deg,rgba(6,182,212,0.08),var(--bg-surface));">
+          <div class="card-header">
+            <span style="color:var(--accent-cyan);"><i class="fa-solid fa-flask-vial"></i> Nový Produkt: Concept Validation Sprint</span>
+            <div class="status-badge-group">
+              <span class="badge badge-success" id="sprintPrice"></span>
+              <span class="badge badge-primary" id="sprintTimeline"></span>
+            </div>
+          </div>
+          <p id="sprintDesc" style="font-size:0.875rem; color:var(--text-secondary); margin-bottom:1.25rem;"></p>
+
+          <div id="sprintSteps" style="display:flex; flex-direction:column; gap:0.75rem; margin-bottom:1.25rem;"></div>
+
+          <div style="padding:0.75rem; background:var(--bg-card); border-radius:8px; border-left:3px solid var(--accent-emerald);">
+            <div style="font-size:0.75rem; color:var(--accent-emerald); font-weight:600; text-transform:uppercase; margin-bottom:0.25rem;">Cílový zákazník</div>
+            <div id="sprintTarget" style="font-size:0.875rem; color:var(--text-secondary);"></div>
+          </div>
+        </div>
+
+        <!-- Brand Separation Warning -->
+        <div class="card" style="margin-bottom:1.5rem; border-color:rgba(245,158,11,0.4); background:linear-gradient(135deg,rgba(245,158,11,0.05),var(--bg-surface));">
+          <div class="card-header"><span style="color:var(--accent-amber);"><i class="fa-solid fa-triangle-exclamation"></i> Kritické: Oddělení Brandů (TÜV Model)</span></div>
+          <p id="brandProblem" style="font-size:0.875rem; color:var(--text-secondary); margin-bottom:1rem;"></p>
+          <div id="brandSolution" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;"></div>
+        </div>
+
+        <!-- Infrastructure Products -->
+        <div class="card">
+          <div class="card-header">
+            <span><i class="fa-solid fa-layer-group" style="color:var(--accent-purple);"></i> 9 Infrastrukturních Produktů – "Lopaty" pro celý trh</span>
+            <span style="font-size:0.8rem; color:var(--text-muted);">Seřazeno podle priority</span>
+          </div>
+          <p style="font-size:0.875rem; color:var(--text-secondary); margin-bottom:1.25rem;">
+            Workshopy a certifikace (CDAE) jdou do prodeje ihned – nevyžadují hotový engine. Eval-as-Code SDK a Compliance SaaS jsou nejlevnější na postavení. Talent marketplace a Insurance licencing jsou silnější dlouhodobě, ale potřebují nejdřív fungující Certified linku.
+          </p>
+          <div id="picksGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1.25rem;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 13: TECH STACK -->
+      <section id="stack" class="tab-pane">
+        <div class="section-header">
+          <h2><i class="fa-solid fa-layer-group"></i> Technologický Stack: Defense AI Arena</h2>
+          <span class="badge badge-primary">Architektura & Nástroje</span>
+        </div>
+
+        <div class="hero-banner" style="margin-bottom:1.5rem;">
+          <p style="font-size:0.9rem; color:var(--text-secondary); margin:0;">
+            Tento dokument definuje technologickou architekturu pro "Crucible" simulační a evaluační engine. Stack je navržen pro vysokou věrnost fyzikální simulace, přesnou replikaci taktických podmínek (včetně Electronic Warfare) a maximální bezpečnost.
+          </p>
+        </div>
+
+        <div id="techStackGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap:1.25rem;">
+          <!-- Rendered via JS -->
+        </div>
+      </section>
+
+      <!-- TAB 14: TECH STACK (RAW MARKDOWN) -->
+      <section id="docIdeasCoding" class="tab-pane">
+        <div class="doc-container">
+          <div class="doc-header">
+            <h1>Technologický Stack (Surový dokument)</h1>
+            <div class="doc-meta">
+              <span><i class="fa-solid fa-file-code"></i> ideas-coding.md</span>
+              <span><i class="fa-solid fa-calendar"></i> Poslední aktualizace: Dnes</span>
+            </div>
+          </div>
+          <div class="doc-body" id="docIdeasCodingBody">
+            <div class="loading-spinner">Načítání dokumentu...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 15: CORE FEATURES -->
+      <section id="features" class="tab-pane">
+        <div class="section-header">
+          <h2><i class="fa-solid fa-microchip"></i> Core Features & Architektura</h2>
+          <span class="badge badge-success">Specifikace</span>
+        </div>
+
+        <div class="hero-banner" style="margin-bottom:1.5rem;">
+          <p style="font-size:0.9rem; color:var(--text-secondary); margin:0;">
+            Strukturovaný přehled funkčních bloků platformy a prioritizace klíčových vlastností podle <strong>Must-have</strong> a <strong>Nice-to-have</strong> požadavků.
+          </p>
+        </div>
+
+        <div style="display:flex; gap:1.5rem; flex-wrap:wrap;">
+          
+          <div style="flex:2; min-width:350px;">
+            <h3 style="margin-top:0; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem; margin-bottom:1rem; color:var(--text-primary); font-size:1.1rem;">Architektonické Moduly</h3>
+            <div id="featuresModulesGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1rem;">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <div style="flex:1; min-width:300px;">
+            <h3 style="margin-top:0; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.5rem; margin-bottom:1rem; color:var(--text-primary); font-size:1.1rem;">Prioritizace Vývoje</h3>
+            <div id="featuresPrioritiesList" style="display:flex; flex-direction:column; gap:0.75rem;">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB 16: FEATURES & SPECS (RAW MARKDOWN) -->
+      <section id="docIdeasFeatures" class="tab-pane">
+        <div class="doc-container">
+          <div class="doc-header">
+            <h1>Feature Specifikace (Surový dokument)</h1>
+            <div class="doc-meta">
+              <span><i class="fa-solid fa-file-code"></i> ideas-featuresandspecs.md</span>
+              <span><i class="fa-solid fa-calendar"></i> Poslední aktualizace: Dnes</span>
+            </div>
+          </div>
+          <div class="doc-body" id="docIdeasFeaturesBody">
+            <div class="loading-spinner">Načítání dokumentu...</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Contact Modal -->
+  <div id="contactModal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeContactModal()"><i class="fa-solid fa-xmark"></i></button>
+      <h3 id="modalTitle" style="font-family:'Outfit'; font-size:1.35rem; margin-bottom:1rem; color:var(--accent-cyan);">Poptávka Auditu</h3>
+      <p style="font-size:0.875rem; color:var(--text-secondary); margin-bottom:1.25rem;">
+        Zadejte kontaktní údaje pro zahájení certifikačního auditu nebo konzultace. Naše inženýrská ekipa vás bude kontaktovat do 24 hodin.
+      </p>
+
+      <form onsubmit="event.preventDefault(); alert('Poptávka byla úspěšně zaznamenána.'); closeContactModal();">
+        <div class="form-group" style="margin-bottom:1rem;">
+          <label>Jméno a Příjmení / Společnost:</label>
+          <input type="text" class="form-input" required placeholder="Napr. Jan Novák (DefTech Corp)">
+        </div>
+
+        <div class="form-group" style="margin-bottom:1rem;">
+          <label>Zabezpečený E-mail:</label>
+          <input type="email" class="form-input" required placeholder="jan@deftech.cz">
+        </div>
+
+        <div class="form-group" style="margin-bottom:1.5rem;">
+          <label>Poznámka / Specifikace AI Modelu:</label>
+          <textarea class="form-input" rows="3" placeholder="Popište testovaný systém (UAV autonomní let, C-UAS radar detekce...)"></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:0.75rem;">
+          <button type="button" class="btn btn-outline" onclick="closeContactModal()">Zrušit</button>
+          <button type="submit" class="btn btn-primary">Odeslat Poptávku</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Data Sources and Scripts -->
+  <script src="docs-data.js"></script>
+  <script src="raw-docs.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
